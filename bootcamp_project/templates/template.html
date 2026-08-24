@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Professional developer portfolio dynamically generated from resume data.">
+    <title>{{page_title}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Decorative Atmosphere (Orbs and Dot Grid) -->
+    <div class="bg-decorations" aria-hidden="true">
+        <div class="orb orb-primary"></div>
+        <div class="orb orb-secondary"></div>
+        <div class="orb orb-accent"></div>
+        <div class="dot-pattern"></div>
+    </div>
+
+    <!-- Header and Dynamic Navigation -->
+    <header class="site-header">
+        <div class="header-container">
+            <a class="brand" href="#home">
+                <span class="brand-text">{{brand}}</span><span class="brand-accent">.</span>
+            </a>
+
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
+                {{nav_links}}
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle-btn" id="portfolio-theme-toggle" type="button" aria-label="Toggle theme" title="Toggle dark / light theme">
+                    <span class="theme-icon--sun" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="theme-icon--moon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-wrapper" id="main-content">
+        {{hero}}
+        {{about}}
+        {{skills}}
+        {{projects}}
+        {{experience}}
+        {{education}}
+        {{certifications}}
+        {{achievements}}
+        {{languages}}
+        {{interests}}
+        {{contact}}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">{{footer_name}}</div>
+            <p class="footer-meta">Dynamic Developer Portfolio generated from verified resume data.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Menu Toggle
+        const menuBtn = document.getElementById('menu-toggle');
+        const nav = document.getElementById('primary-navigation');
+
+        if (menuBtn && nav) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('is-open');
+                menuBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            nav.addEventListener('click', (e) => {
+                if (e.target.closest('a')) {
+                    nav.classList.remove('is-open');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('portfolio-theme-toggle');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme') || 'light';
+                const nextTheme = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', nextTheme);
+                try {
+                    localStorage.setItem('portfolio-theme', nextTheme);
+                } catch(e) {}
+            });
+        }
+
+        // Active Navigation Highlight on Scroll
+        (function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.primary-navigation a');
+
+            if (!sections.length || !navLinks.length) return;
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollY = window.pageYOffset;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('is-active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('is-active');
+                    }
+                });
+            }, { passive: true });
+        })();
+    </script>
+</body>
+</html>

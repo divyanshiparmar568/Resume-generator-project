@@ -1,0 +1,66 @@
+Jatin Kumar
+
+Computer Science Student
+
+Email: rayantaylor@email.com
+Phone: +44 7123 456789
+Location: Ahmedabad,Gujarat,India
+
+Professional Summary
+
+Motivated Computer Science student with a strong interest in Artificial Intelligence, Machine Learning, Python development, Web Development, and Software Development. Passionate about building practical applications, solving real-world problems, and continuously learning new technologies.
+
+Education
+
+Bachelor of Technology in Computer Science
+GLA University
+2024 - Present
+
+Skills
+
+Python
+Java
+HTML
+CSS
+JavaScript
+SQL
+Git
+
+Projects
+
+AI Assisted Resume Portfolio Generator
+Built a Python application that reads resume.txt, cleans and validates resume data, sends it to the Gemini API, receives structured JSON, and automatically generates a responsive portfolio website using HTML and CSS.
+
+Personal Portfolio Website
+Designed and developed a responsive personal portfolio website using HTML, CSS, and JavaScript to showcase technical skills, projects, and contact information.
+
+Sales Dashboard
+Developed an interactive sales dashboard using HTML, CSS, JavaScript, and Supabase for backend data storage, API integration, and data visualization.
+
+Student Management System
+Created a Java console application to manage student records with features such as adding, updating, searching, and deleting student information.
+
+Certifications
+
+Microsoft Azure AI Fundamentals
+
+Achievements
+
+Completed multiple academic software development projects.
+Successfully built full-stack and AI-based applications using modern technologies.
+Passed the Microsoft Azure AI Fundamentals certification.
+
+Languages
+
+English
+Hindi
+
+Interests
+
+Artificial Intelligence
+Machine Learning
+Web Development
+Software Development
+Open Source
+Cloud Computing
+Problem Solving

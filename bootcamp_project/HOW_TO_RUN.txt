@@ -1,0 +1,15 @@
+========================================================================
+INSTRUCTIONS FOR THE PROFESSOR / EVALUATOR
+========================================================================
+
+To run the application:
+
+1. Open your terminal (Command Prompt, PowerShell, or Bash) in this project folder.
+
+2. Run the application command:
+   python app.py
+
+3. Open your web browser and go to:
+   http://localhost:5000
+
+========================================================================

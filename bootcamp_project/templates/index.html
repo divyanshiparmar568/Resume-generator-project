@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Transform your resume into a professional developer portfolio using AI. Upload a TXT file or write your resume, and let Google Gemini generate a beautiful portfolio website.">
+    <title>AI-Assisted Resume Portfolio Generator | Powered by Gemini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=44">
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved || (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body>
+
+    <!-- Cinematic Animated Intro Sequence with Typewriter Effect -->
+    <div class="cine-intro" id="cine-intro" role="dialog" aria-modal="true" aria-label="Introduction Animation">
+        <div class="cine-bg" aria-hidden="true">
+            <div class="cine-grid"></div>
+        </div>
+
+        <div class="cine-stage">
+            <div class="cine-typewriter-box">
+                <h1 class="cine-h1" aria-label="Welcome to the AI Powered Portfolio Generator">
+                    <span class="typewriter cine-typewriter"></span>
+                </h1>
+            </div>
+
+            <p class="cine-gemini-tagline" aria-label="Powered by Google Gemini">
+                Powered by <span class="cine-gemini-brand">Google Gemini</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Decorative Background Dots -->
+    <div class="bg-dots" aria-hidden="true">
+        <div class="bg-dot bg-dot--blue"></div>
+        <div class="bg-dot bg-dot--red"></div>
+        <div class="bg-dot bg-dot--yellow"></div>
+        <div class="bg-dot bg-dot--green"></div>
+        <div class="bg-dot bg-dot--blue"></div>
+        <div class="bg-dot bg-dot--red"></div>
+        <div class="bg-dot bg-dot--yellow"></div>
+        <div class="bg-dot bg-dot--green"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="navbar-inner">
+            <a class="navbar-brand" href="#" id="navbar-brand">
+                <span class="brand-ai">AI</span>&nbsp;Portfolio
+                <span class="brand-badge">Gemini</span>
+            </a>
+            <div class="navbar-actions">
+                <button class="theme-toggle-btn" id="theme-toggle" type="button" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+                    <span class="theme-icon theme-icon--sun" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="theme-icon theme-icon--moon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </button>
+                <button class="navbar-toggle" id="navbar-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="navbar-links" id="navbar-links">
+                <a class="navbar-link" href="#how-it-works">How it Works</a>
+                <a class="navbar-link" href="#features">Features</a>
+                <a class="navbar-link" href="#preview">Preview</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main" id="generator">
+
+        <!-- Hero -->
+        <section class="hero">
+            <p class="hero-tagline" aria-label="Powered by Google Gemini">
+                Powered by <span class="hero-tagline-brand">Google Gemini</span>
+            </p>
+            <h1 class="hero-title">
+                <span class="hero-title-top">Turn Your Resume Into a</span>
+                <span class="hero-title-bottom">
+                    <span class="typewriter-wrap"><span class="typewriter" id="hero-typewriter"></span></span> Portfolio
+                </span>
+            </h1>
+            <p class="hero-subtitle">
+                Transform your resume into a modern, showcase-ready developer portfolio in seconds.
+                Upload a text file or paste your resume: our AI reads, structures, and designs it for you.
+            </p>
+        </section>
+
+        <!-- Generator Card -->
+        <section class="generator-card" id="generator-card">
+
+            <!-- Mode Switcher -->
+            <div class="mode-switcher" role="tablist" aria-label="Input mode">
+                <button class="mode-btn active" role="tab" aria-selected="true" aria-controls="panel-upload" id="tab-upload" data-mode="upload">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Select TXT File
+                </button>
+                <button class="mode-btn" role="tab" aria-selected="false" aria-controls="panel-write" id="tab-write" data-mode="write">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Write New TXT File
+                </button>
+            </div>
+
+            <!-- Upload Panel -->
+            <div class="panel active" id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <p class="upload-label">
+                        <strong>Click to select</strong> or drag &amp; drop your resume
+                    </p>
+                    <p class="upload-hint">Supported format: .txt files only</p>
+                    <input type="file" id="file-input" accept=".txt" hidden>
+                </div>
+
+                <!-- File Selected State -->
+                <div class="file-selected" id="file-selected" hidden>
+                    <div class="file-info">
+                        <div class="file-check-badge" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <span class="file-name" id="file-name">resume.txt</span>
+                        <button class="file-remove" id="file-remove" type="button" aria-label="Remove file">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <div class="file-preview" id="file-preview"></div>
+                </div>
+            </div>
+
+            <!-- Write Panel -->
+            <div class="panel" id="panel-write" role="tabpanel" aria-labelledby="tab-write" hidden>
+                <div class="editor-wrapper">
+                    <textarea
+                        id="resume-editor"
+                        class="resume-editor"
+                        placeholder="Paste or type your resume here...
+
+Example format:
+
+John Smith
+Software Engineer
+
+Email: john@example.com
+Phone: +1 555 123 4567
+
+Professional Summary
+Experienced software engineer with 3+ years...
+
+Education
+Bachelor of Science in Computer Science
+MIT, 2020 - 2024
+
+Skills
+Python, JavaScript, React, Node.js, SQL
+
+Projects
+E-Commerce Platform
+Built a full-stack web application using...
+
+Experience
+Software Developer at Google
+June 2024 - Present
+Developed and maintained..."
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="editor-footer">
+                        <span class="word-count" id="word-count">0 words</span>
+                        <span class="editor-hint">Ctrl + Enter to generate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Display -->
+            <div class="error-message" id="error-message" hidden>
+                <div class="error-icon-box" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="error-content">
+                    <strong class="error-title">Unable to proceed</strong>
+                    <span id="error-text"></span>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generate-btn" type="button">
+                <span class="btn-text">Generate My Portfolio</span>
+                <span class="btn-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+            </button>
+
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay" hidden>
+            <div class="loading-card">
+                <div class="loading-spinner" aria-hidden="true">
+                    <div class="spinner-ring ring-blue"></div>
+                    <div class="spinner-ring ring-red"></div>
+                    <div class="spinner-ring ring-yellow"></div>
+                    <div class="spinner-ring ring-green"></div>
+                </div>
+                <p class="loading-status" id="loading-status">Analyzing your resume</p>
+                <div class="loading-bar">
+                    <div class="loading-bar-fill" id="loading-bar-fill"></div>
+                </div>
+                <span class="loading-subtext">Google Gemini AI is crafting your portfolio sections</span>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <section class="result-section" id="result-section" hidden>
+
+            <div class="result-header">
+                <div class="result-success">
+                    <div class="result-check-icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="result-title">Your portfolio is ready</h2>
+                        <p class="result-subtitle">Your resume has been transformed into a professional portfolio website</p>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button class="action-btn action-primary" id="btn-view-portfolio" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        View Portfolio
+                    </button>
+                    <button class="action-btn" id="btn-download" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download HTML
+                    </button>
+                    <button class="action-btn" id="btn-start-over" type="button">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                        Generate Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Preview -->
+            <div class="portfolio-frame-wrapper">
+                <iframe class="portfolio-frame" id="portfolio-frame" sandbox="allow-same-origin" title="Generated Portfolio Preview"></iframe>
+            </div>
+
+        </section>
+
+        <!-- How It Works -->
+        <section class="section-how-it-works reveal" id="how-it-works">
+            <div class="section-header-wrap">
+                <span class="section-badge section-badge--blue">
+                    <span class="badge-num">01</span>
+                    <span>Simple Process</span>
+                </span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Turn raw text into a live portfolio in three straightforward steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Upload Resume</h3>
+                    <p class="step-desc">Upload a .txt file with your resume or paste it directly into our structured editor.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-desc">Google Gemini analyzes your resume, extracts key information, and structures it into sections.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Portfolio Ready</h3>
+                    <p class="step-desc">Get a beautiful, clean, responsive developer portfolio generated instantly for immediate use.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section-features reveal" id="features">
+            <div class="section-header-wrap">
+                <span class="section-badge section-badge--red">
+                    <span class="badge-num">02</span>
+                    <span>Key Features</span>
+                </span>
+                <h2 class="section-title">Built For Developers</h2>
+                <p class="section-subtitle">Everything you need to showcase your skills, projects, and career achievements</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3 class="feature-title">Smart Resume Processing</h3>
+                    <p class="feature-desc">Automatically cleans and validates your resume text for optimal AI comprehension and parsing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Generation</h3>
+                    <p class="feature-desc">Google Gemini structures your skills, projects, experience, and achievements into structured data.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    </div>
+                    <h3 class="feature-title">Structured Portfolio</h3>
+                    <p class="feature-desc">Organized sections for about, skills, projects, experience, education, and direct contact.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    </div>
+                    <h3 class="feature-title">Professional Design</h3>
+                    <p class="feature-desc">Clean, modern, and fully responsive layout that looks impressive on desktop and mobile.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview Mockup -->
+        <section class="section-preview reveal" id="preview">
+            <div class="section-header-wrap">
+                <span class="section-badge section-badge--green">
+                    <span class="badge-num">03</span>
+                    <span>Live Output</span>
+                </span>
+                <h2 class="section-title">A Complete Portfolio Website</h2>
+                <p class="section-subtitle">Instant, standalone HTML ready to deploy anywhere</p>
+            </div>
+            <div class="preview-card">
+                <div class="preview-browser-bar">
+                    <div class="preview-dots">
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                    </div>
+                    <span class="preview-url">yourname-portfolio.html</span>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-header-meta">
+                        <div>
+                            <h3 class="preview-name">Alex Morgan</h3>
+                            <p class="preview-role">Senior Full-Stack &amp; AI Engineer</p>
+                        </div>
+                        <div class="preview-status-pill">Available for work</div>
+                    </div>
+                    <div class="preview-nav">
+                        <span>About</span>
+                        <span>Skills</span>
+                        <span>Projects</span>
+                        <span>Experience</span>
+                        <span>Education</span>
+                        <span>Contact</span>
+                    </div>
+                    <div class="preview-projects">
+                        <div class="preview-project">
+                            <div class="preview-project-bar"></div>
+                            <p class="preview-project-title">E-Commerce Platform</p>
+                            <p class="preview-project-desc">Full-stack web application built with React, Node.js, and PostgreSQL.</p>
+                        </div>
+                        <div class="preview-project">
+                            <div class="preview-project-bar"></div>
+                            <p class="preview-project-title">ML Analytics Dashboard</p>
+                            <p class="preview-project-desc">Real-time data visualization with Python, FastAPI, and TensorFlow.</p>
+                        </div>
+                        <div class="preview-project">
+                            <div class="preview-project-bar"></div>
+                            <p class="preview-project-title">Real-Time Chat App</p>
+                            <p class="preview-project-desc">Ultra low-latency messaging app with WebSocket and Redis pub/sub.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="site-footer">
+        <div class="footer-dots" aria-hidden="true">
+            <span class="f-dot f-dot-blue"></span>
+            <span class="f-dot f-dot-red"></span>
+            <span class="f-dot f-dot-yellow"></span>
+            <span class="f-dot f-dot-green"></span>
+        </div>
+        <p class="footer-brand"><span class="brand-ai">AI</span>&nbsp;Resume Portfolio Generator</p>
+        <p class="footer-tech">Built with Python <span class="dot">•</span> Flask <span class="dot">•</span> Google Gemini <span class="dot">•</span> HTML5 <span class="dot">•</span> CSS3</p>
+        <p class="footer-credit">AIML GLA Bootcamp '26</p>
+    </footer>
+
+    <script src="/static/js/script.js?v=44"></script>
+</body>
+</html>
